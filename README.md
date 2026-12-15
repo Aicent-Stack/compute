@@ -46,10 +46,10 @@ The same protocol takes four shapes of cluster: idle rigs (no hardware floor), d
 - [Every cluster, put to work](https://blog.aicent.com/every-cluster-put-to-work/) — the updated map: two spectra, one protocol, one receipt
 - [A floor for idle compute](https://blog.aicent.com/a-floor-for-idle-compute/) — the earlier guided tour; the market argument still stands
 - [A sealed task receipt](https://compute.aicent.com/receipt/848fd8e3ef4a249c4994fb66bf39b7668dcb3495f5d1c2ddb672fa6c3f8496b7.forge.iqa) — the bundle used above
-- [A redacted real invoice](https://aicent.com/compute/reports/invoice-INV-000002-redacted.pdf) — 103,061 metered tasks, $0.02334992; buyer key and organ digest masked, issuer/period/totals/seal intact
+- [A redacted real invoice](https://compute.aicent.com/reports/invoice-INV-000002-redacted.pdf) — 103,061 metered tasks, $0.02334992; buyer key and organ digest masked, issuer/period/totals/seal intact
 - [Public loss ledger](https://compute.aicent.com/reliability) — failed tasks stamped at zero charge
 - [Full verification walkthrough](https://compute.aicent.com/verify/) — the same steps in the browser
-- [Aicent Compute](https://aicent.com/compute/) — the floor page
+- [Aicent Compute](https://compute.aicent.com/) — the floor page
 - [Playground](https://aicent.com/playground/) — send one task without an account
 - [Buyer guide](https://compute.aicent.com/docs/buyer-guide) — metering, disputes and verification
 
