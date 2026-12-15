@@ -37,8 +37,14 @@ A task goes to a card that declares the models it can serve. The card self-repor
 
 Every completed job returns a receipt: a canonical message, an `iqa://` address derived from its bytes, and an organ Ed25519 signature over that message. An empty answer is retried once, then becomes a zero-charge receipt and is listed in the public loss ledger. Invoices use the same spine with twelve signed fields — the issuer and `items_sha256` are bound inside the envelope — so one party can check task ids and tokens while another checks amount and period, independently and offline.
 
+## Join as a supplier
+
+The same protocol takes four shapes of cluster: idle rigs (no hardware floor), dedicated farms, in-house clusters, and datacenter rows — named suppliers at every scale, with capacity self-arbitrated by each machine. Two installers ship today (v0.3.0): the [full one](https://compute.aicent.com/download/) installs the Ollama engine and pulls models for your GPU class; the [agent-only one](https://compute.aicent.com/download/) deploys just our client, for machines that already run an engine and want the floor to meet it, not own it. Both carry published SHA-256 sums and need no administrator rights.
+
 ## Public evidence
 
+- [Every cluster, put to work](https://blog.aicent.com/every-cluster-put-to-work/) — the updated map: two spectra, one protocol, one receipt
+- [A floor for idle compute](https://blog.aicent.com/a-floor-for-idle-compute/) — the earlier guided tour; the market argument still stands
 - [A sealed task receipt](https://compute.aicent.com/receipt/848fd8e3ef4a249c4994fb66bf39b7668dcb3495f5d1c2ddb672fa6c3f8496b7.forge.iqa) — the bundle used above
 - [A redacted real invoice](https://aicent.com/compute/reports/invoice-INV-000002-redacted.pdf) — 103,061 metered tasks, $0.02334992; buyer key and organ digest masked, issuer/period/totals/seal intact
 - [Public loss ledger](https://compute.aicent.com/reliability) — failed tasks stamped at zero charge
