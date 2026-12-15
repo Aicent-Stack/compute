@@ -1,4 +1,4 @@
-# Aicent Compute — verifiable inference, billed by the task
+# Aicent Compute — verifiable inference, billed per token
 
 A compute floor where every job returns a receipt you can verify offline, on your own machine, without an account and without a callback to us.
 
