@@ -264,6 +264,13 @@ def main():
     else:
         print("      legacy signing domain: no card_aid; supply identity is "
               "display-layer only")
+    # 2026-12-17: declared intent may ride in the signed domain (22-field
+    # shape). Legacy shapes without intent verify unchanged.
+    if "intent" in msg:
+        iv = msg.get("intent")
+        check("signed intent is well-formed",
+              isinstance(iv, str) and 1 <= len(iv) <= 128,
+              f"{iv!r} (len {len(iv) if isinstance(iv, str) else "-"}, cap 128)")
     # B-59 dual shape: a 20-field message bills the unpacked thinking
     # alongside the answer under the out price; a legacy 18-field message
     # (frozen pending receipts) keeps the old formula — both verify.
@@ -291,17 +298,18 @@ def main():
     check("Ed25519 signature verifies over the canonical bytes", ok)
     kind = msg.get("kind") or "run"
     aid_note = (f" · card_aid {msg['card_aid']}" if msg.get("card_aid") else "")
+    intent_note = (f" · intent {msg['intent']}" if msg.get("intent") else "")
     if kind == "failure":
         print(f"      signed facts: task {msg.get('taskid')} · FAILURE "
               f"({msg.get('fail_reason')}) · tok 0-0 (metering stopped where "
-              f"the proof stopped) · buyer_total ${msg.get('buyer_total')}{aid_note}")
+              f"the proof stopped) · buyer_total ${msg.get('buyer_total')}{aid_note}{intent_note}")
     else:
         think_note = (f" + {think} think" if think else "")
         print(f"      signed facts: task {msg.get('taskid')} · engine "
               f"{msg.get('engine')} · tok {msg.get('tokens_in')}-"
               f"{msg.get('tokens_out')}{think_note}"
               f" · runtime {msg.get('runtime_ms')}ms · buyer_total ${msg.get('buyer_total')}"
-              f"{aid_note}")
+              f"{aid_note}{intent_note}")
 
     if args.answer:
         import io
