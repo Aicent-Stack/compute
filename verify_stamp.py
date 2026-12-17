@@ -268,9 +268,10 @@ def main():
     # shape). Legacy shapes without intent verify unchanged.
     if "intent" in msg:
         iv = msg.get("intent")
+        iv_len = len(iv) if isinstance(iv, str) else "-"
         check("signed intent is well-formed",
               isinstance(iv, str) and 1 <= len(iv) <= 128,
-              f"{iv!r} (len {len(iv) if isinstance(iv, str) else "-"}, cap 128)")
+              f"{iv!r} (len {iv_len}, cap 128)")
     # B-59 dual shape: a 20-field message bills the unpacked thinking
     # alongside the answer under the out price; a legacy 18-field message
     # (frozen pending receipts) keeps the old formula — both verify.

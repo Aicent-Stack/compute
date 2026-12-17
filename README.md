@@ -6,7 +6,7 @@ This is an early project. The floor is in internal test, there is no payment gat
 
 ## Verify a real receipt in thirty seconds
 
-The signing machine is separate from the machine that bills you. The bundle below is from a real stamped task on the public floor. Download it, take the published public key, and run the single-file stdlib verifier.
+The signing machine is separate from the machine that bills you. The bundle below is from a real stamped task on the public floor. Download it, take the published public key, and run the single-file stdlib verifier (Python 3.11+; verified on 3.11, 3.12 and 3.14).
 
 ```console
 $ curl -o bundle.json \
@@ -16,19 +16,22 @@ $ curl -o organ.json https://compute.aicent.com/.well-known/organ-ed25519.json
 $ python verify_stamp.py bundle.json
 ```
 
-On the bundle above, the verifier checks ten things, all local. When a receipt declares a model intent, it checks an eleventh local fact too (`signed intent is well-formed`) — see below.
+On the bundle above, the verifier checks fourteen things on a receipt, all local. The checks map to the signed bytes, not to our word:
 
 1. bundle format tag
 2. transport integrity — `request_sha256` equals the SHA-256 of the signed message bytes
-3. key self-consistency — the fingerprint of the published key matches the declared one
-4. signed key pin — the canonical message names the same key fingerprint
-5. envelope binding — the message's `envelope_sha256` matches the envelope bytes
-6. epoch consistency — the message epoch matches the key epoch
-7. money facts recompute — the amount is re-derived from the prices frozen in the signed bytes
-8. supplier share recomputes
-9. answer hash matches the signed output digest
-10. Ed25519 signature verifies over the exact canonical bytes
-11. when an intent is declared, the signed intent is well-formed and the 22-field shape holds (a receipt without a declared intent keeps the 21-field shape)
+3. organ key algorithm is Ed25519
+4. key self-consistency — the fingerprint of the published key matches the declared one
+5. signed key pin — the canonical message names the same key fingerprint
+6. envelope binding — the message's `envelope_sha256` matches the envelope bytes
+7. epoch consistency — the message epoch matches the key epoch
+8. signed card AID is well-formed
+9. signed card AID matches the bundle's supply identity
+10. declared intent, when present, is well-formed (22-field shape; a receipt without intent keeps the 21-field shape)
+11. money facts recompute — the amount is re-derived from the prices frozen in the signed bytes
+12. supplier share recomputes
+13. answer binding — the output hash matches the signed digest (a failure receipt instead checks that no answer hash is bound)
+14. the Ed25519 signature verifies over the exact canonical bytes
 
 A copy of that exact bundle is in [`examples/bundle.json`](examples/bundle.json), and the verifier used here is [`verify_stamp.py`](verify_stamp.py). Exit 0 means VERIFIED; exit 1 means FAILED, fail closed.
 
